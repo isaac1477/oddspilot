@@ -8,6 +8,7 @@ import { MarketDetailPage } from '@/pages/MarketDetailPage';
 import { PortfolioPage } from '@/pages/PortfolioPage';
 import { ComparePage } from '@/pages/ComparePage';
 import { AboutPage } from '@/pages/AboutPage';
+import { SolanaWalletProvider } from '@/components/solana/SolanaWalletProvider';
 
 function App() {
   const { route, navigate } = useRouter();
@@ -16,6 +17,7 @@ function App() {
   const isDetailPage = route.name === 'market-detail';
 
   return (
+    <SolanaWalletProvider>
     <div className="min-h-screen bg-ink-950 flex flex-col w-full">
       <Header
         balance={portfolio.cashBalance}
@@ -44,6 +46,7 @@ function App() {
 
       <BottomNav current={route.name} onNavigate={navigate} />
     </div>
+    </SolanaWalletProvider>
   );
 }
 
