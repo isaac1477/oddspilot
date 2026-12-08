@@ -7,6 +7,7 @@ import { OddsChart } from '@/components/ui/OddsChart';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SourceBadge } from '@/components/ui/SourceBadge';
 import { marketDataService } from '@/services/marketDataService';
+import { DevnetReceiptSection } from '@/components/solana/DevnetReceiptSection';
 import {
   formatCurrency,
   formatProb,
@@ -460,6 +461,9 @@ if (!topOutcome) {
 
       {/* Trade panel */}
       <TradePanel market={market} onNavigateCompare={onNavigateCompare} />
+
+      {/* Solana Devnet receipt recording (paper trades only) */}
+      <DevnetReceiptSection />
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">

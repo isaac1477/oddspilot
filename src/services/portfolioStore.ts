@@ -54,6 +54,12 @@ function sanitizePortfolio(parsed: Partial<Portfolio>): Portfolio {
           isFiniteNumber(t.cost),
       )
     : [];
+  // Drop any corrupted/legacy receipt signatures that aren't strings.
+  for (const t of tradeHistory) {
+    if (t.receiptSignature !== undefined && typeof t.receiptSignature !== 'string') {
+      t.receiptSignature = undefined;
+    }
+  }
 
   return { cashBalance, positions, tradeHistory };
 }
@@ -192,6 +198,7 @@ class PortfolioStore {
       price,
       cost,
       timestamp: Date.now(),
+      receiptSignature: undefined,
     };
     this.portfolio.tradeHistory.unshift(trade);
     this.notify();
@@ -241,10 +248,19 @@ class PortfolioStore {
       price,
       cost: proceeds,
       timestamp: Date.now(),
+      receiptSignature: undefined,
     };
     this.portfolio.tradeHistory.unshift(trade);
     this.notify();
     return { success: true, trade };
+  }
+
+  attachReceipt(tradeId: string, signature: string) {
+    const trade = this.portfolio.tradeHistory.find(t => t.id === tradeId);
+    if (!trade) return false;
+    trade.receiptSignature = signature;
+    this.notify();
+    return true;
   }
 
   reset() {

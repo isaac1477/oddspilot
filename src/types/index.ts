@@ -76,6 +76,7 @@ export interface SimTrade {
   price: number;        // price per share at trade time
   cost: number;         // total cost / proceeds
   timestamp: number;
+  receiptSignature?: string; // Solana Devnet memo tx signature, if recorded
 }
 
 export interface SimPosition {

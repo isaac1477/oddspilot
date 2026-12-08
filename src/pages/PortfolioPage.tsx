@@ -15,6 +15,8 @@ import {
 } from '@/utils/format';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Spinner } from '@/components/ui/Spinner';
+import { explorerTxUrl } from '@/services/solanaDevnet';
+import { ExternalLink } from 'lucide-react';
 import type { Route } from '@/hooks/useRouter';
 
 interface PortfolioPageProps {
@@ -182,6 +184,18 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
                     {formatPrice(trade.price)} × {formatShares(trade.shares)}
                   </div>
                   <div className="text-xs text-ink-400 tabular-nums">{formatCurrency(trade.cost)} · {timeAgo(trade.timestamp)}</div>
+                  {trade.receiptSignature && (
+                    <a
+                      href={explorerTxUrl(trade.receiptSignature)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
+                      className="text-xs text-teal-400 hover:text-teal-300 flex items-center gap-1 mt-0.5 justify-end"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                      Devnet receipt
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
